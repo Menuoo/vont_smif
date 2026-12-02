@@ -1,9 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngineInternal;
 
 public class Hammer : MonoBehaviour
 {
+    [SerializeField] LayerMask alvinlayer;
     [SerializeField] AudioSource audioSrc;
     public Rigidbody rb;
     public float velocityRequirement = 5f;
@@ -11,6 +13,7 @@ public class Hammer : MonoBehaviour
 
     public float cooldown = 0.1f;
     bool ready = true;
+    bool weAlvinInThismothafucka = false;
 
     // Start is called before the first frame update
     void Start()
@@ -27,6 +30,8 @@ public class Hammer : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         //Debug.Log("fuck");
+        if (!weAlvinInThismothafucka)
+            return;
 
         Hammerable obj = collision.gameObject.GetComponent<Hammerable>();
         float power = collision.GetContact(0).impulse.magnitude;
@@ -44,6 +49,13 @@ public class Hammer : MonoBehaviour
             Invoke("Reload", cooldown);
         }
     }
+
+    public void AlvIN(bool tf)
+    {
+        weAlvinInThismothafucka = tf;
+        Debug.Log("we " + tf.ToString() + " alvin");
+    }
+
 
     public void Reload()
     {
