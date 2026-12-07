@@ -45,6 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14133a74275567f4eae6d2d0d664070b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachType: 1
   order: 10
   root: {fileID: 0}
 --- !u!135 &6534086641283876006
@@ -169,6 +170,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ebcd4b50786f12147ae603c0373d22d7, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1387346351781802295}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: ebcd4b50786f12147ae603c0373d22d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3814485041240082477}
   m_SourcePrefab: {fileID: 100100000, guid: ebcd4b50786f12147ae603c0373d22d7, type: 3}
 --- !u!33 &4762094522020154536 stripped
 MeshFilter:
@@ -421,6 +425,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ed0ed55a20d58d9a86abe529194f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  changeColor: 1
+  dissipates: 1
   temperature: 0
   smoothness: 1
   material: {fileID: 0}
@@ -439,3 +445,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   accruedColliders: []
+--- !u!114 &3814485041240082477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9147462327172798903}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e88885d7d851df145a80abf8e5468d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  heat: {fileID: 7583610937754395378}
+  hamm: {fileID: 396234382191462522}
+  sharpness: 0

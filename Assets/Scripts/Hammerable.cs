@@ -35,6 +35,8 @@ public class Hammerable : MonoBehaviour
     float currOffset = 1f;
     float totalOffset = 1f;
 
+    public float Completeness() => 1f - currOffset / totalOffset;
+
     void Update()
     {
         //InterpolateGeometry(0f);

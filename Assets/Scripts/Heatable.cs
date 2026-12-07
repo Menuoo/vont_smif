@@ -5,8 +5,12 @@ using UnityEngine;
 
 public class Heatable : MonoBehaviour
 {
+    public bool changeColor = true;
+    [Range(0.0f, 1.0f)]
+    public float dissipates = 1f;
     [Range (0.0f, 1.0f)]
     public float temperature = 0.0f;
+    public float strength = 1.0f;
     [Range(0.0f, 1.0f)]
     public float smoothness = 1f;
 
@@ -34,7 +38,7 @@ public class Heatable : MonoBehaviour
     void FixedUpdate()
     {
         if (temperature > 0f)
-            changeTemperature(-Time.fixedDeltaTime/20f);
+            changeTemperature(-Time.fixedDeltaTime/20f * dissipates);
     }
 
     public void changeTemperature(float input)
@@ -42,7 +46,9 @@ public class Heatable : MonoBehaviour
         temperature += input;
         //temperature = Mathf.Min(1f, temperature);
         temperature = Mathf.Clamp01(temperature);
-        changeColour();
+
+        if (changeColor)
+            changeColour();
     }
 
     public void changeColour()

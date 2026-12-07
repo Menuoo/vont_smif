@@ -4,6 +4,8 @@ using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Transformers;
 
+public enum AttachType { Connector, End }
+
 public class AttachPoint : MonoBehaviour
 {
     // ::: TODO :::
@@ -16,6 +18,7 @@ public class AttachPoint : MonoBehaviour
     // *  cant grab the attached children
 
 
+    public AttachType attachType = AttachType.Connector;
     [SerializeField] int order = 10; // lower order executes earlier -- it is what the other item will get attached to
 
     Collider coll;
@@ -48,7 +51,7 @@ public class AttachPoint : MonoBehaviour
     {
         AttachPoint otherPoint = other.GetComponent<AttachPoint>();
 
-        if (otherPoint != null)
+        if (otherPoint != null && !(otherPoint.attachType == AttachType.End && otherPoint.attachType == this.attachType))
         { 
             int otherOrder = otherPoint.order;
             if (order < otherOrder)
