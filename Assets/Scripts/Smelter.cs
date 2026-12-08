@@ -14,6 +14,7 @@ public class Smelter : MonoBehaviour
     public Material[] mat;
     public Renderer prefab;
     MetalType whichMetal;
+    List<MetalType> metalQueue = new List<MetalType>();
 
     public float cookingTime = 3f;
     [Range(0, 100)]
@@ -25,29 +26,34 @@ public class Smelter : MonoBehaviour
 
     void OnTriggerEnter(Collider other)
     {
+        TryCook();
+
         Heatable heatable = other.GetComponent<Heatable>();
         if (heatable != null)
+        {
+            metalCount += 100;
             whichMetal = heatable.metal;
-        print("Object is \'"+whichMetal+"\'");
+            print("Object is \'" + whichMetal + "\'");
+            metalQueue.Add(whichMetal);
+            TryCook();
+        }
 
-        this.metalCount += 100;
-
-        print("Metal: "+this.metalCount);
-        TryCook();
+        //this.metalCount += 100;
+        //print("Metal: "+this.metalCount);
                 
         Destroy(other.gameObject); // make sure player hands donut touch it lol :)
-
-
     }
 
     void TryCook()
     {
-        if (this.metalCount >= 100 && available)
+        if (this.metalCount >= 100 && available && castArea.currentCast != null)
         {
+            //Debug.Log("TRY COOK 22");
             available = false;
             castArea.currentCast.GetComponent<Rigidbody>().constraints = RigidbodyConstraints.FreezePosition;
             StartCoroutine(Cook());
         }
+        //else { metalCount = 0; metalQueue.Clear(); }
     }
 
     IEnumerator Cook()
@@ -96,12 +102,15 @@ public class Smelter : MonoBehaviour
             newObj = castArea.currentCast.GetCastObject();
 
         Renderer newObject = Instantiate(newObj, transform.position + transform.forward, quaternion.identity);
-        newObject.material = mat[(int)whichMetal];
+        //newObject.material = mat[(int)whichMetal];
         this.metalCount -= 100;
 
         Heatable temp = newObject.GetComponent<Heatable>();
         temp?.changeTemperature(1f);
         temp?.changeSmoothness(-1f);
+        temp?.SetMetal(metalQueue[0]);
+        metalQueue.RemoveAt(0);
+
     }
 
 

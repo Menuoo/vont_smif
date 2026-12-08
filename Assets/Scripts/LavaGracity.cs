@@ -7,8 +7,9 @@ public class LavaGracity : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         Rigidbody rigid = other.GetComponent<Rigidbody>();
-        rigid.useGravity = false;
-        rigid.velocity = rigid.velocity * 0.05f;
+        rigid.useGravity = true;
+        //rigid.AddForce(Vector3.up, ForceMode.Acceleration);
+        rigid.velocity = rigid.velocity * 0.01f;
         
     }
     void OnTriggerExit(Collider other)

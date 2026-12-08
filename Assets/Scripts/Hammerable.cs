@@ -34,6 +34,7 @@ public class Hammerable : MonoBehaviour
     public float toughness = 1.0f;
     float currOffset = 1f;
     float totalOffset = 1f;
+    float completeness = 0f;
 
     public float Completeness() => 1f - currOffset / totalOffset;
 
@@ -185,9 +186,19 @@ public class Hammerable : MonoBehaviour
         alterMesh.RecalculateBounds();
         collid.sharedMesh = alterMesh;
 
-        
+
+        float prevCompleteness = completeness;
         currOffset = currentOffset;
-        Debug.Log(currOffset + "/" + totalOffset);
+        //Debug.Log(currOffset + "/" + totalOffset);
+
+        completeness = Completeness();
+        Debug.Log("Complete: " + completeness);
+        if (prevCompleteness != 1f && completeness == 1f)
+        {
+            Debug.Log("VICTORY");
+            EffectsMaster.instance.CreateParticleAt(0, this.transform.position);
+        }
+
         return (totalOffset - currentOffset) / totalOffset;
         //Debug.Log("----------END----------------");
     }

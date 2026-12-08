@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &715177300231969645
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8982451531015655409}
+  m_Layer: 0
+  m_Name: forGrab
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8982451531015655409
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 715177300231969645}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6741776495521177934}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!1 &4736274769877173545
 GameObject:
   m_ObjectHideFlags: 0
@@ -45,6 +76,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14133a74275567f4eae6d2d0d664070b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachType: 0
   order: 9
   root: {fileID: 0}
 --- !u!135 &964207751926970139
@@ -113,6 +145,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14133a74275567f4eae6d2d0d664070b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  attachType: 0
   order: 9
   root: {fileID: 0}
 --- !u!135 &997264003760825
@@ -196,6 +229,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: newGuard
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 5e0fc22c3a2e64b468073a4d69886d5a, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -205,6 +242,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5e0fc22c3a2e64b468073a4d69886d5a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3308839019820425280}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5e0fc22c3a2e64b468073a4d69886d5a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8982451531015655409}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5e0fc22c3a2e64b468073a4d69886d5a, type: 3}
       insertIndex: -1
@@ -404,7 +444,7 @@ MonoBehaviour:
   m_OnDeactivate:
     m_PersistentCalls:
       m_Calls: []
-  m_AttachTransform: {fileID: 0}
+  m_AttachTransform: {fileID: 8982451531015655409}
   m_SecondaryAttachTransform: {fileID: 0}
   m_UseDynamicAttach: 1
   m_MatchAttachPosition: 1
@@ -466,10 +506,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ed0ed55a20d58d9a86abe529194f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  changeColor: 1
+  dissipates: 1
   temperature: 0
+  strength: 1
   smoothness: 1
-  material: {fileID: 0}
-  metal: 0
+  materials:
+  - {fileID: 2100000, guid: a0bac8a064f3af700bfbdbae311d0697, type: 2}
+  - {fileID: 2100000, guid: c339fa8e4e7157926b201941dfa6350c, type: 2}
+  - {fileID: 2100000, guid: 1aba4f0f9f160ea45b195b0b73e426ff, type: 2}
+  metal: 2
   colour: {r: 0, g: 0, b: 0, a: 0}
 --- !u!114 &8946353403060296758
 MonoBehaviour:

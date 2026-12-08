@@ -119,7 +119,7 @@ GameObject:
   - component: {fileID: 60060840558924307}
   - component: {fileID: 2477897240576186839}
   - component: {fileID: 4972053550868670309}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: CastDad
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -204,6 +204,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   dada: {fileID: 0}
   coll: {fileID: 5123394214631863972}
+  lavaMetal: {fileID: 0}
+  meshes: []
   prefabs:
   - {fileID: 4181053910745312874, guid: 79a1228268362294dbea5bcb8ade7320, type: 3}
   - {fileID: 8181931078424309200, guid: db35832c72206ed4c8e8538e0a50a7bf, type: 3}

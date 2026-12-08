@@ -21,7 +21,7 @@ public class HandHealth : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        ChangeHealth(0.025f * Time.fixedDeltaTime);
+        ChangeHealth(0.05f * Time.fixedDeltaTime);
     }
 
     private void OnTriggerStay(Collider other)
@@ -45,7 +45,7 @@ public class HandHealth : MonoBehaviour
         block.SetFloat("_Smooth", (1f - health));
         rend.SetPropertyBlock(block);
 
-        if (health < 0.2f)
+        if (health < 0.3f)
             interactor.enabled = false;
         else 
             interactor.enabled = true;

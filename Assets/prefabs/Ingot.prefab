@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 515925782076868005}
   - component: {fileID: 7279461919646575265}
   - component: {fileID: 7715731444322322794}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Ingot
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -121,8 +121,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17ed0ed55a20d58d9a86abe529194f5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  changeColor: 1
+  dissipates: 1
   temperature: 0
-  material: {fileID: 2100000, guid: 6f9a391bb146b7cd79e7caf4a9c9b474, type: 2}
+  strength: 1
+  smoothness: 1
+  materials: []
   metal: 0
   colour: {r: 0, g: 0, b: 0, a: 0}
 --- !u!54 &7279461919646575265

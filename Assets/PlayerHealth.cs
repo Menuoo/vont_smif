@@ -4,10 +4,12 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
     public GameObject particles;
+    public Image image;
     public PostProcessVolume volume;
     public Vignette vignette;
 
@@ -40,14 +42,15 @@ public class PlayerHealth : MonoBehaviour
         }
         bleeds = newBleeds;
 
-        ChangeHealth(0.005f * Time.fixedDeltaTime);
+        ChangeHealth(0.025f * Time.fixedDeltaTime);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         SharpObject hea = other.gameObject.GetComponent<SharpObject>();
+        //Debug.Log(other.gameObject.name + "is fucking me");
 
-        if (hea != null)
+        if (hea != null && hea.sharp)
         {
             //Debug.Log(other.gameObject.name + "is fucking me");
             float sharp = hea.CalcSharpness();
@@ -55,7 +58,7 @@ public class PlayerHealth : MonoBehaviour
             {
 
                 Bleed bleed = new Bleed();
-                bleed.Init(0.2f * sharp, 3f);
+                bleed.Init(0.1f * sharp, 3f);
                 bleeds.Add(bleed);
 
                 GameObject partsss = Instantiate(particles, this.transform);
@@ -142,6 +145,7 @@ public class PlayerHealth : MonoBehaviour
     {
         health += dmg;
         health = Mathf.Clamp(health, 0f, 1f);
+        image.fillAmount = health;
         //vignette.intensity.value = (1f - health) * 0.5f;
 
         if (loadOnce && health < 0.001f)

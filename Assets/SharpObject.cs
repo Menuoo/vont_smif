@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class SharpObject : MonoBehaviour
 {
+    public bool sharp = false;
     public Heatable heat;
     public Hammerable hamm;
 

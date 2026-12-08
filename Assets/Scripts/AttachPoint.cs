@@ -100,6 +100,8 @@ public class AttachPoint : MonoBehaviour
         other.transform.parent.parent = this.transform;
         other.transform.parent.localPosition = -other.transform.localPosition;
         other.transform.parent.localRotation = Quaternion.identity;
+
+        EffectsMaster.instance.PlaySoundAt(0, this.transform.position);
     }
 
     public void GotAttached(bool turnOffRigid)
