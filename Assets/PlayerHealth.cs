@@ -17,11 +17,15 @@ public class PlayerHealth : MonoBehaviour
     public float health = 1f;
     bool loadOnce = true;
 
+    public float delay = 2f;
+    public float rem = 0f;
+
     List<Bleed> bleeds = new List<Bleed>();
 
     // Start is called before the first frame update
     void Awake()
     {
+        GlobalVariables.ResetTimer();
         volume.profile.TryGetSettings(out vignette);
         loadOnce = true;
     }
@@ -29,6 +33,11 @@ public class PlayerHealth : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
+        if (rem > 0f)
+        {
+            rem -= Time.fixedDeltaTime;
+        }
+
         List<Bleed> newBleeds = new List<Bleed>();
         foreach (Bleed bleed in bleeds)
         {
@@ -99,12 +108,22 @@ public class PlayerHealth : MonoBehaviour
                 //bleed.damage += 0.4f * sharp;
                 //ChangeHealth(-0.4f * sharp);
             }
-            Debug.Log(other.gameObject.name + "is fucking me and i only got " + health + " health :(");
+            //Debug.Log(other.gameObject.name + "is fucking me and i only got " + health + " health :(");
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
+        Ciggy cig = other.gameObject.GetComponent<Ciggy>();
+        if (cig != null && rem <= 0f && cig.on)
+        {
+            rem = delay;
+            Vector3 closePoint = other.ClosestPoint(transform.position);
+            //other.transform.position = closePoint;
+            //other.transform.LookAt(transform.position + other.transform.position - transform.position);
+            EffectsMaster.instance.CreateParticleAt(1, closePoint);
+        }
+
         Heatable heat = other.gameObject.GetComponent<Heatable>();
 
         if (heat != null)
@@ -150,8 +169,9 @@ public class PlayerHealth : MonoBehaviour
 
         if (loadOnce && health < 0.001f)
         {
+            GlobalVariables.StopTimer();
             loadOnce = false;
-            SceneManager.LoadSceneAsync(1, LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync(2, LoadSceneMode.Single);
         }
     }
 

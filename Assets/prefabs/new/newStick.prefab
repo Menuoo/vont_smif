@@ -347,7 +347,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2406341694582393822}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 61193895f77c38b429bcddfc32af1db0, type: 3}
   m_Name: 
@@ -358,8 +358,8 @@ MonoBehaviour:
   seed: 14658.46
   scale: 100
   bumpAmount: 4
-  bumpSize: 0.1
-  maxDeform: 0.03
+  bumpSize: 0
+  maxDeform: 0
   debugPos: {x: 0, y: 0, z: 0}
   cubicity: 0
   toughness: 1
@@ -532,6 +532,7 @@ MonoBehaviour:
   temperature: 0
   strength: 1
   smoothness: 1
+  sheend: 0
   materials:
   - {fileID: 2100000, guid: a0bac8a064f3af700bfbdbae311d0697, type: 2}
   - {fileID: 2100000, guid: c339fa8e4e7157926b201941dfa6350c, type: 2}

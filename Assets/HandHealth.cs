@@ -50,4 +50,9 @@ public class HandHealth : MonoBehaviour
         else 
             interactor.enabled = true;
     }
+
+    void HandAnim(bool truth)
+    { 
+        
+    }
 }
